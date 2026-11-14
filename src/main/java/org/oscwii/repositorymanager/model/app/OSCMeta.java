@@ -17,15 +17,18 @@ package org.oscwii.repositorymanager.model.app;
 
 import com.google.gson.annotations.SerializedName;
 import org.jetbrains.annotations.Nullable;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.annotation.JsonNaming;
 
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record OSCMeta(String name, String author, String[] authors, String category,
                       String authorContact, String[] contributors, List<String> supportedPlatforms,
-                      List<String> peripherals, String version, EnumSet<Flag> flags,
+                      List<String> peripherals, String version, EnumSet<Flag> flags, Notices notices,
                       Source source, List<Treatment> treatments)
 {
     public record Source(String type, Format format, String url, String file,
@@ -89,8 +92,12 @@ public record OSCMeta(String name, String author, String[] authors, String categ
         @SerializedName("deprecated")
         DEPRECATED,
         @SerializedName("writes_to_nand")
-        WRITES_TO_NAND
+        WRITES_TO_NAND,
+        @SerializedName("ai_assisted")
+        AI_ASSISTED
     }
+
+    public record Notices(@SerializedName("ai_statement") String aiStatement) {}
 
     @Override
     public String toString()

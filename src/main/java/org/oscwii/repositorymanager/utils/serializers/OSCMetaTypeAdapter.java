@@ -66,6 +66,7 @@ public class OSCMetaTypeAdapter implements JsonDeserializer<OSCMeta>
                 platforms, peripherals,
                 Objects.requireNonNull(info.getAsJsonPrimitive("version")).getAsString(),
                 flags,
+                info.has("notices") ? context.deserialize(info.getAsJsonObject("notices"), OSCMeta.Notices.class) : null,
                 context.deserialize(obj.getAsJsonObject("source"), OSCMeta.Source.class),
                 treatments);
     }

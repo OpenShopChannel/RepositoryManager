@@ -35,7 +35,7 @@ import static org.oscwii.repositorymanager.model.api.PublishedAppV3.getPlatforms
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record PublishedAppV4(String slug, String name, String author, String[] authors, String category,
                              String[] contributors, Description description, int downloads, Map<String, Asset> assets,
-                             EnumSet<OSCMeta.Flag> flags, String packageType, List<String> peripherals,
+                             EnumSet<OSCMeta.Flag> flags, @JsonInclude(NON_NULL) OSCMeta.Notices notices, String packageType, List<String> peripherals,
                              long releaseDate, ShopInfo shop, List<String> subdirectories,
                              List<String> supportedPlatforms, long uncompressedSize, String version)
 {
@@ -43,7 +43,7 @@ public record PublishedAppV4(String slug, String name, String author, String[] a
     {
         this(app.getSlug(), app.getMeta().name(), app.getMeta().author(), app.getMeta().authors(),
                 app.getMeta().category(), app.getMeta().contributors(), new Description(app),  app.getDownloadCount(),
-                getAssets(app), app.getMeta().flags(), app.getComputedInfo().packageType, getPeripherals(app),
+                getAssets(app), app.getMeta().flags(), app.getMeta().notices(), app.getComputedInfo().packageType, getPeripherals(app),
                 app.getComputedInfo().releaseDate, new ShopInfo(app), app.getComputedInfo().subdirectories,
                 getPlatforms(app), app.getComputedInfo().rawSize, app.getEffectiveVersion());
     }
