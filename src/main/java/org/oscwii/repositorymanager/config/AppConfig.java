@@ -26,6 +26,7 @@ import org.oscwii.repositorymanager.utils.serializers.OSCMetaTypeAdapter;
 import org.oscwii.repositorymanager.utils.serializers.SourceTypeAdapter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.info.GitProperties;
+import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -63,5 +64,11 @@ public class AppConfig
         System.setProperty("repoman.release", rel);
         System.setProperty("sentry.release", rel);
         System.setProperty("sentry.stacktrace.app.packages", "org.oscwii");
+    }
+
+    @Autowired
+    public void jacksonCustomizer(JacksonProperties properties)
+    {
+        properties.setPropertyNamingStrategy("SNAKE_CASE");
     }
 }

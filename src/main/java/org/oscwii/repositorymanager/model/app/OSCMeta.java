@@ -25,7 +25,6 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record OSCMeta(String name, String author, String[] authors, String category,
                       String authorContact, String[] contributors, List<String> supportedPlatforms,
                       List<String> peripherals, String version, EnumSet<Flag> flags, Notices notices,

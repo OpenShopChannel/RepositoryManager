@@ -20,13 +20,10 @@ import org.oscwii.repositorymanager.model.app.InstalledApp;
 import org.oscwii.repositorymanager.model.app.OSCMeta;
 import org.oscwii.repositorymanager.model.app.Platform;
 import org.oscwii.repositorymanager.utils.FormatUtil;
-import tools.jackson.databind.PropertyNamingStrategies;
-import tools.jackson.databind.annotation.JsonNaming;
 
 import java.util.EnumSet;
 import java.util.List;
 
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record PublishedAppV3(String slug, String name, String author, String category, String[] contributors,
                              Description description, FileSizes fileSize, EnumSet<OSCMeta.Flag> flags,
                              String packageType, List<String> peripherals, long releaseDate, ShopInfo shop,
@@ -41,7 +38,6 @@ public record PublishedAppV3(String slug, String name, String author, String cat
                 app.getEffectiveVersion());
     }
 
-    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record Description(@JsonProperty("short") String shortDesc, @JsonProperty("long") String longDesc)
     {
         public Description(InstalledApp app)
@@ -50,7 +46,6 @@ public record PublishedAppV3(String slug, String name, String author, String cat
         }
     }
 
-    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record FileSizes(long binary, long icon, long zipCompressed, long zipUncompressed)
     {
         public FileSizes(InstalledApp app)
@@ -60,7 +55,6 @@ public record PublishedAppV3(String slug, String name, String author, String cat
         }
     }
 
-    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record ShopInfo(long contentsSize, String titleId, int inodes, int titleVersion, long tmdSize)
     {
         public ShopInfo(InstalledApp app)

@@ -21,8 +21,6 @@ import org.oscwii.repositorymanager.model.app.InstalledApp;
 import org.oscwii.repositorymanager.model.app.OSCMeta;
 import org.oscwii.repositorymanager.model.app.Peripheral;
 import org.oscwii.repositorymanager.utils.FormatUtil;
-import tools.jackson.databind.PropertyNamingStrategies;
-import tools.jackson.databind.annotation.JsonNaming;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -32,7 +30,6 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_DEFAULT;
 import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 import static org.oscwii.repositorymanager.model.api.PublishedAppV3.getPlatforms;
 
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record PublishedAppV4(String slug, String name, String author, String[] authors, String category,
                              String[] contributors, Description description, int downloads, Map<String, Asset> assets,
                              EnumSet<OSCMeta.Flag> flags, @JsonInclude(NON_NULL) OSCMeta.Notices notices, String packageType, List<String> peripherals,
@@ -50,7 +47,6 @@ public record PublishedAppV4(String slug, String name, String author, String[] a
 
     public record Asset(String url, @JsonInclude(NON_NULL) String hash, @JsonInclude(NON_DEFAULT) long size) {}
 
-    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record Description(@JsonProperty("short") String shortDesc, @JsonProperty("long") String longDesc)
     {
         public Description(InstalledApp app)
@@ -59,7 +55,6 @@ public record PublishedAppV4(String slug, String name, String author, String[] a
         }
     }
 
-    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record ShopInfo(long contentsSize, String titleId, int inodes, int titleVersion, long tmdSize)
     {
         public ShopInfo(InstalledApp app)

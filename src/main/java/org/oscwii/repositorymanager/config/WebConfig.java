@@ -26,7 +26,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.CacheControl;
 import org.springframework.web.filter.ShallowEtagHeaderFilter;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -39,7 +38,6 @@ import java.time.Duration;
 import static freemarker.template.Configuration.VERSION_2_3_32;
 
 @Configuration
-@EnableWebMvc
 public class WebConfig implements WebMvcConfigurer
 {
     private final ShopConfig shopConfig;

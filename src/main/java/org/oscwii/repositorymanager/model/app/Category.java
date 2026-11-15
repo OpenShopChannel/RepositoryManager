@@ -19,7 +19,6 @@ import com.google.gson.annotations.SerializedName;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.annotation.JsonNaming;
 
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record Category(String name, @SerializedName("display_name") String displayName,
                        String singular, String plural)
 {
