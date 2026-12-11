@@ -542,13 +542,14 @@ public class RepositoryIndex
     {
         logger.info("Updating app {}...", app);
         Path appDir = app.getDataPath();
+        Path tmpDir = null;
 
         try
         {
             // Create if it doesn't exist
             Files.createDirectories(appDir.getParent());
 
-            Path tmpDir = Files.createTempDirectory("RepoMan-" + app.getSlug());
+            tmpDir = Files.createTempDirectory("RepoMan-" + app.getSlug());
             File downloaded = downloadApp(app, tmpDir);
 
             // Extract the application files
@@ -577,6 +578,20 @@ public class RepositoryIndex
         catch(IOException e)
         {
             handleFatalException(e, "Failed to update app " + app);
+        }
+        finally
+        {
+            if(tmpDir != null)
+            {
+                try
+                {
+                    FileSystemUtils.deleteRecursively(tmpDir);
+                }
+                catch(IOException e)
+                {
+                    handleFatalException(e, "Failed to delete temp directory for app " + app);
+                }
+            }
         }
     }
 
