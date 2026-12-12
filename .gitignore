@@ -30,4 +30,5 @@ application-staging.yml
 application-dev.yml
 data/
 repository/
+repository/
 target/

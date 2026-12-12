@@ -67,7 +67,7 @@ public class HBBController extends RepoManController
             MetaXml metaXml = app.getMetaXml();
             IndexComputedInfo compInfo = app.getComputedInfo();
 
-            if(currentCategory != app.getCategory())
+            if(!currentCategory.equals(app.getCategory()))
             {
                 response.appendLine("=" + currentCategory + "=");
                 currentCategory = app.getCategory();
@@ -79,8 +79,9 @@ public class HBBController extends RepoManController
                 longDescPrefix += "[CAUTION! Writes to NAND!] ";
 
             // The following metadata should be all in one line
-            // Slug
-            response.append(app.getSlug())
+            response
+                    // Slug
+                    .append(app.getSlug())
                     // Date added to repo
                     .append(compInfo.releaseDate)
                     // Icon size

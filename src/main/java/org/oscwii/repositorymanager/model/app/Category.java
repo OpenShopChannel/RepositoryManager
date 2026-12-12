@@ -16,8 +16,8 @@
 package org.oscwii.repositorymanager.model.app;
 
 import com.google.gson.annotations.SerializedName;
-import tools.jackson.databind.PropertyNamingStrategies;
-import tools.jackson.databind.annotation.JsonNaming;
+
+import java.util.Objects;
 
 public record Category(String name, @SerializedName("display_name") String displayName,
                        String singular, String plural)
@@ -26,5 +26,13 @@ public record Category(String name, @SerializedName("display_name") String displ
     public String toString()
     {
         return displayName;
+    }
+
+    @Override
+    public boolean equals(Object o)
+    {
+        if(o == null || getClass() != o.getClass()) return false;
+        Category category = (Category) o;
+        return Objects.equals(name, category.name);
     }
 }
