@@ -13,7 +13,7 @@
             Settings
         </h1>
         <div class="content-body">
-            <form action="/admin/settings" method="post" enctype="multipart/form-data">
+            <form action="/admin/settings" method="post">
                 <@setting "Repository URL" "git_url"/>
 
                 <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>

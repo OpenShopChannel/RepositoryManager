@@ -14,7 +14,7 @@
         </h1>
 
         <div class="content-body">
-            <form action="/admin/users/new" method="post" enctype="multipart/form-data">
+            <form action="/admin/users/new" method="post">
                 <div class="form-group">
                     <label for="username" class="required">Username</label>
                     <input type="text" class="form-control" id="username" name="username" required>
