@@ -60,12 +60,13 @@ public class URLSourceDownloader extends BaseSourceDownloader
         {
             // Get the real secret user agent or use the one in the manifest
             String customAgent = source.userAgent();
+            logger.info(" - Setting custom User Agent '{}'", customAgent);
             userAgent = config.getSecretUserAgents().getOrDefault(customAgent, customAgent);
         }
 
         return new Request.Builder()
                 .url(url)
-                .addHeader("User-Agent", userAgent)
+                .header("User-Agent", userAgent)
                 .build();
     }
 }
